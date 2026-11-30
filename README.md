@@ -46,10 +46,6 @@ to set up.
 **[Open the docs](https://moistp1ckle.github.io/roulette-gif/)** ·
 [CLI reference](https://moistp1ckle.github.io/roulette-gif/cli)
 
-## Releasing
-
-See [RELEASING.md](RELEASING.md) for GitHub, Pages and multi-platform release builds.
-
 ## License
 
 MIT. See [LICENSE](LICENSE). The bot examples use virtual currency only.
