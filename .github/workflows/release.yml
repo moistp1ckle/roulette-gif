@@ -115,6 +115,7 @@ jobs:
 
       - uses: softprops/action-gh-release@v2
         with:
+          name: roulette-gif ${{ github.ref_name }}
           body_path: release-body.md
           files: dist/*
           generate_release_notes: true

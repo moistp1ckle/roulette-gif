@@ -1,3 +1,6 @@
+A small CLI that turns a roulette number into a transparent spinning GIF for
+Discord bots.
+
 ## Downloads
 
 | Platform | Architecture | File |
