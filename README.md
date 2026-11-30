@@ -1,5 +1,5 @@
 <p align="center">
-  <img src="documentation/public/media/logo.png" width="96" height="96" alt="roulette-gif logo">
+  <img src="documentation/public/media/demo.gif" width="400" height="400" alt="roulette-gif logo">
 </p>
 
 <h1 align="center">roulette-gif</h1>
