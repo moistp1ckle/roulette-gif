@@ -1,0 +1,13 @@
+{
+  "name": "roulette-gif-discord-bot",
+  "private": true,
+  "type": "module",
+  "version": "1.0.0",
+  "scripts": {
+    "start": "node bot.js"
+  },
+  "dependencies": {
+    "discord.js": "14.28.1",
+    "dotenv": "18.0.10"
+  }
+}

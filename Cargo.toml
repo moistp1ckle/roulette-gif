@@ -1,0 +1,38 @@
+[package]
+name = "roulette-gif"
+version = "0.1.0"
+edition = "2021"
+license = "MIT"
+description = "Ultra-fast cartoony roulette wheel spin GIF generator"
+
+[[bin]]
+name = "roulette-gif"
+path = "src/main.rs"
+
+[features]
+default = ["bake", "webp"]
+# Asset authoring only. Never used by the render path; disable it for a
+# smaller release binary: cargo build --release --no-default-features --features webp
+bake = ["dep:tiny-skia", "dep:ab_glyph"]
+webp = ["dep:libwebp-sys2"]
+
+[dependencies]
+rayon = "1.10"
+serde = { version = "1", features = ["derive"] }
+serde_json = "1"
+lexopt = "0.3"
+tiny-skia = { version = "0.11", optional = true }
+ab_glyph = { version = "0.2", optional = true }
+png = "0.17"
+libwebp-sys2 = { version = "0.2", features = ["static", "mux"], optional = true }
+
+[dev-dependencies]
+gif = "0.13"
+weezl = "0.1"
+
+[profile.release]
+opt-level = 3
+lto = "fat"
+codegen-units = 1
+panic = "abort"
+strip = true

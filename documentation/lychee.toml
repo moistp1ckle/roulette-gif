@@ -1,0 +1,12 @@
+# Lychee config for the docs external-link job.
+# Placeholder GitHub URLs are expected until the repository has an owner.
+exclude = [
+  "YOUR_GITHUB_USERNAME",
+  "your-github-username",
+  "localhost",
+  "127\\.0\\.0\\.1",
+  "example\\.com",
+]
+max_retries = 2
+timeout = 20
+accept = [200, 206, 301, 302, 403, 429]

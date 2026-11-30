@@ -1,0 +1,35 @@
+# Build output
+/target/
+/dist/
+debug/
+
+# Local docs build
+documentation/node_modules/
+documentation/.vitepress/dist/
+documentation/.vitepress/cache/
+documentation/.vitepress/.temp/
+documentation/examples/**/node_modules/
+documentation/examples/**/.venv/
+documentation/examples/**/__pycache__/
+documentation/examples/**/.pytest_cache/
+documentation/examples/**/.ruff_cache/
+documentation/examples/**/balances.json
+documentation/examples/**/.env
+
+# Secrets and local data
+.env
+*.db
+*.pyc
+__pycache__/
+# CHANGELOG.md
+RELEASING.md
+# CONTRIBUTING.md
+
+# Editors and OS
+.DS_Store
+Thumbs.db
+
+# Generated GIFs (keep the docs demo and baked assets)
+*.gif
+!assets/**/*.gif
+!documentation/public/media/*.gif

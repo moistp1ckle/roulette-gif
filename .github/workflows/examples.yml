@@ -1,0 +1,58 @@
+name: Examples
+
+on:
+  push:
+    paths:
+      - 'documentation/examples/**'
+      - '.github/workflows/examples.yml'
+  pull_request:
+    paths:
+      - 'documentation/examples/**'
+      - '.github/workflows/examples.yml'
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  python:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.13'
+      - working-directory: documentation/examples/python
+        run: |
+          python -m pip install -r requirements.txt
+          python -m py_compile bot.py
+
+  node:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+          cache: npm
+          cache-dependency-path: documentation/examples/nodejs/package-lock.json
+      - working-directory: documentation/examples/nodejs
+        run: |
+          npm ci
+          node --check bot.js
+
+  zips:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Package examples
+        run: |
+          mkdir -p dist
+          for lang in python nodejs; do
+            zip -r "dist/roulette-example-${lang}.zip" "documentation/examples/${lang}" \
+              -x '*/node_modules/*' '*/__pycache__/*' '*/.venv/*' '*.db' 'balances.json'
+          done
+      - uses: actions/upload-artifact@v4
+        with:
+          name: examples-zips
+          path: dist/*.zip

@@ -1,0 +1,129 @@
+:root {
+  --rg-maroon: #2c0b10;
+  --rg-gold: #f5c542;
+  --rg-gold-deep: #9f7413;
+  --rg-emerald: #19b45a;
+
+  --vp-c-brand-1: #9f7413;
+  --vp-c-brand-2: #c9972b;
+  --vp-c-brand-3: #f5c542;
+  --vp-c-brand-soft: rgba(245, 197, 66, 0.16);
+  --vp-c-text-1: #2c0b10;
+  --vp-c-text-2: #5c3c36;
+  --vp-c-bg: #fffaf0;
+  --vp-c-bg-alt: #fbf1de;
+  --vp-c-bg-soft: #f7e9ce;
+  --vp-c-divider: #ead8b4;
+  --vp-c-gutter: #f3e4c8;
+  --vp-home-hero-name-color: transparent;
+  --vp-home-hero-name-background: linear-gradient(120deg, #7a1a24, #c9972b 55%, #f5c542);
+  --vp-font-family-base: 'Inter', ui-sans-serif, system-ui, -apple-system, 'Segoe UI', sans-serif;
+}
+
+.dark {
+  --vp-c-brand-1: #f5c542;
+  --vp-c-brand-2: #e0b033;
+  --vp-c-brand-3: #ffd968;
+  --vp-c-brand-soft: rgba(245, 197, 66, 0.14);
+  --vp-c-text-1: #f8ecd2;
+  --vp-c-text-2: #d7c2a2;
+  --vp-c-bg: #12070a;
+  --vp-c-bg-alt: #1b0d11;
+  --vp-c-bg-soft: #241217;
+  --vp-c-divider: #40222a;
+  --vp-c-gutter: #1a0c10;
+}
+
+.rg-button {
+  display: inline-block;
+  margin-top: 0.5rem;
+  padding: 0.65rem 1.1rem;
+  border-radius: 8px;
+  background: linear-gradient(135deg, #f5c542, #d99b1f);
+  border: 1px solid #b98213;
+  color: #2c0b10 !important;
+  font-weight: 700;
+  text-decoration: none !important;
+}
+
+.rg-button:hover {
+  background: linear-gradient(135deg, #ffd968, #e0b033);
+}
+
+.VPButton.brand {
+  background: linear-gradient(135deg, #f5c542, #d99b1f);
+  border-color: #b98213;
+  color: #2c0b10;
+  font-weight: 700;
+}
+
+.VPButton.brand:hover {
+  background: linear-gradient(135deg, #ffd968, #e0b033);
+  color: #2c0b10;
+}
+
+.rg-demo {
+  display: block;
+  width: 320px;
+  max-width: 100%;
+  height: auto;
+  margin: 1rem auto;
+  border-radius: 16px;
+  background: #1b0d11;
+  border: 1px solid var(--vp-c-divider);
+}
+
+.rg-lead {
+  font-size: 1.08rem;
+  color: var(--vp-c-text-2);
+  max-width: 44rem;
+}
+
+.rg-small {
+  font-size: 0.85rem;
+  color: var(--vp-c-text-2);
+}
+
+/* Code chrome needs enough contrast in both themes. */
+.vp-doc [class*='language-'] .lang {
+  color: var(--vp-c-text-1) !important;
+  font-weight: 700;
+}
+.vp-doc [class*='language-'] .line-number {
+  color: #6b7280 !important;
+}
+.dark .vp-doc [class*='language-'] .line-number {
+  color: #a6adba !important;
+}
+
+/* 404 */
+.rg-404 {
+  text-align: center;
+  padding: 4rem 1rem;
+}
+
+.rg-wheel {
+  width: 120px;
+  height: 120px;
+  border-radius: 50%;
+  margin: 0 auto 1.5rem;
+  background: repeating-conic-gradient(
+    #2c0b10 0 9.73deg,
+    #e5243b 9.73deg 19.46deg,
+    #1b0d11 19.46deg 29.19deg,
+    #c31f32 29.19deg 38.92deg
+  );
+  border: 8px solid var(--rg-gold);
+  box-shadow: 0 0 0 5px var(--rg-maroon);
+}
+
+@media (max-width: 375px) {
+  .rg-demo {
+    width: 100%;
+  }
+}
+
+.bot-page .vp-doc [class*='language-'] pre {
+  max-height: 520px;
+  overflow: auto;
+}
