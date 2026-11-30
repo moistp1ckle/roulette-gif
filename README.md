@@ -41,6 +41,19 @@ There is a complete Python and Node.js bot in the
 `/balance`, `/daily` and `/roulette bet:100 type:Red`, and takes about 10 minutes
 to set up.
 
+## Preview:
+<br>
+
+<div align="center">
+<table align="center">
+  <tr>
+    <td align="center">
+      <video src="https://github.com/user-attachments/assets/ab60ae36-52c2-4d00-b477-4708323022cb" width="320" controls muted></video>
+    </td>
+  </tr>
+</table>
+</div>
+
 ## Documentation
 
 **[Open the docs](https://moistp1ckle.github.io/roulette-gif/)** ·
