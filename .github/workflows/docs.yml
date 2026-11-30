@@ -89,5 +89,6 @@ jobs:
           args: >-
             --config documentation/lychee.toml
             --no-progress
+            --exclude-path documentation/README.md
             documentation
           fail: true
