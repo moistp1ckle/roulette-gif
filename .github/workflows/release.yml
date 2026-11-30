@@ -63,11 +63,6 @@ jobs:
           src="target/${{ matrix.target }}/release/roulette-gif"
           [ -f "${src}.exe" ] && src="${src}.exe"
           cp "$src" "dist/${{ matrix.asset }}"
-          if command -v sha256sum >/dev/null; then
-            (cd dist && sha256sum "${{ matrix.asset }}" > "${{ matrix.asset }}.sha256")
-          else
-            (cd dist && shasum -a 256 "${{ matrix.asset }}" > "${{ matrix.asset }}.sha256")
-          fi
           "$src" --version
 
       - uses: actions/upload-artifact@v4
@@ -95,10 +90,32 @@ jobs:
             zip -r "dist/roulette-example-${lang}.zip" "documentation/examples/${lang}" \
               -x '*/node_modules/*' '*/.venv/*' '*/__pycache__/*' '*.db' 'balances.json'
           done
-          ls -lh dist
+
+      - name: Generate release body
+        run: |
+          sed \
+            -e "s|{{REPO}}|${GITHUB_REPOSITORY}|g" \
+            -e "s|{{TAG}}|${GITHUB_REF_NAME}|g" \
+            .github/release-body.md > release-body.md
+
+      - name: Create checksums
+        run: |
+          cd dist
+          sha256sum \
+            roulette-example-nodejs.zip \
+            roulette-example-python.zip \
+            roulette-gif-linux-aarch64 \
+            roulette-gif-linux-x86_64 \
+            roulette-gif-macos-aarch64 \
+            roulette-gif-macos-x86_64 \
+            roulette-gif-windows-x86_64.exe \
+            > SHA256SUMS.txt
+          ls -lh
+          cat SHA256SUMS.txt
 
       - uses: softprops/action-gh-release@v2
         with:
+          body_path: release-body.md
           files: dist/*
           generate_release_notes: true
           fail_on_unmatched_files: true
